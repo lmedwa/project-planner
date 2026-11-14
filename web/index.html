@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Project Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M4 12h16M4 18h7"/><circle cx="18" cy="6" r="2"/><circle cx="15" cy="18" r="2"/></svg>
+        </span>
+        Project Planner
+      </a>
+      <span id="mode-label" class="mode-pill"></span>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="hero">
+      <h1>Turn an idea into a <span class="gradient-text">build plan</span></h1>
+      <p class="tagline">Describe what you want to make. Get a clear, step-by-step roadmap and a suggested tech stack in seconds.</p>
+    </header>
+
+    <form id="plan-form" class="card composer" autocomplete="off">
+      <label for="idea" class="label">Your project idea</label>
+      <textarea
+        id="idea"
+        name="idea"
+        rows="4"
+        maxlength="2000"
+        placeholder="e.g. A golf scorecard tracker where I can log rounds and see my handicap over time"
+        required
+      ></textarea>
+
+      <div class="examples" aria-label="Example ideas">
+        <span class="examples-label">Try:</span>
+        <button type="button" class="example" data-idea="A habit tracker with streaks, reminders and a weekly progress chart">Habit tracker</button>
+        <button type="button" class="example" data-idea="A URL shortener with click analytics and custom aliases">URL shortener</button>
+        <button type="button" class="example" data-idea="A recipe manager that builds a shopping list from the meals I plan for the week">Recipe planner</button>
+      </div>
+
+      <div class="form-footer">
+        <span class="hint"><kbd>Ctrl</kbd> <kbd>Enter</kbd> to submit</span>
+        <span id="char-count" class="hint count">0 / 2000</span>
+        <button type="submit" id="submit-btn" class="primary">
+          <span>Generate plan</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </form>
+
+    <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+
+    <section id="skeleton" class="skeleton" aria-hidden="true" hidden>
+      <div class="sk-line sk-title"></div>
+      <div class="sk-line sk-text"></div>
+      <div class="grid">
+        <div class="card">
+          <div class="sk-line sk-h"></div>
+          <div class="sk-row"><div class="sk-dot"></div><div class="sk-stack"><div class="sk-line w60"></div><div class="sk-line w90"></div></div></div>
+          <div class="sk-row"><div class="sk-dot"></div><div class="sk-stack"><div class="sk-line w50"></div><div class="sk-line w80"></div></div></div>
+          <div class="sk-row"><div class="sk-dot"></div><div class="sk-stack"><div class="sk-line w70"></div><div class="sk-line w90"></div></div></div>
+        </div>
+        <div class="card">
+          <div class="sk-line sk-h"></div>
+          <div class="sk-chips"><span></span><span></span><span></span></div>
+          <div class="sk-chips"><span></span><span></span></div>
+          <div class="sk-chips"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="results" hidden>
+      <div class="results-header">
+        <div>
+          <p class="eyebrow">Generated plan</p>
+          <h2>Your roadmap</h2>
+        </div>
+        <button type="button" id="copy-btn" class="secondary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+          <span class="copy-label">Copy as Markdown</span>
+        </button>
+      </div>
+
+      <p id="summary" class="summary"></p>
+
+      <div class="grid">
+        <div class="card">
+          <div class="card-head">
+            <h3>Steps</h3>
+            <span id="step-count" class="badge"></span>
+          </div>
+          <ol id="steps" class="steps"></ol>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Suggested stack</h3>
+          </div>
+          <div id="stack" class="stack"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Built with Go &middot; Plans are suggestions, adapt them to your needs
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
