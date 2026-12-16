@@ -1,26 +1,27 @@
-package main 
+package main
 
 import (
-	"net/http"
+	"encoding/json"
 	"log"
+	"net/http"
 )
 
 type Step struct {
-	Title string `json:"title"`
+	Title       string `json:"title"`
 	Description string `json:"description"`
 }
 
 type Stack struct {
-	Languages []string `json:"languages"`
-	Frameworks []string `json:"frameworks"`
-	Libraries []string `json:"libraries"`
+	Languages   []string `json:"languages"`
+	Frameworks  []string `json:"frameworks"`
+	Libraries   []string `json:"libraries"`
 	Environment []string `json:"environment"`
 }
 
 type Plan struct {
 	Summary string `json:"summary"`
-	Steps []Step `json:"steps"`
-	Stack Stack `json:"stack"`
+	Steps   []Step `json:"steps"`
+	Stack   Stack  `json:"stack"`
 }
 
 func main() {
@@ -30,6 +31,22 @@ func main() {
 	log.Fatal(http.ListenAndServe(":8080", nil))
 }
 
-func planHandler(w http.ResponseWriter, r *http.Request){
+func planHandler(w http.ResponseWriter, r *http.Request) {
+	plan := Plan{
+		Summary: "A test plan",
+		Steps: []Step{
+			{Title: "First step", Description: "Do the first thing"},
+		},
+		Stack: Stack{
+			Languages: []string{"Go"},
+		},
+	}
+	data, err := json.Marshal(plan)
+	if err != nil {
+		http.Error(w, "could not build plan", http.StatusInternalServerError)
+		return
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.Write(data)
 
 }
