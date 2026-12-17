@@ -24,6 +24,10 @@ type Plan struct {
 	Stack   Stack  `json:"stack"`
 }
 
+type PlanRequest struct {
+	Idea string `json:"idea"`
+}
+
 func main() {
 	fs := http.FileServer(http.Dir("web"))
 	http.Handle("/", fs)
@@ -32,8 +36,15 @@ func main() {
 }
 
 func planHandler(w http.ResponseWriter, r *http.Request) {
+	var req PlanRequest
+	err := json.NewDecoder(r.Body).Decode(&req)
+	if err != nil {
+		http.Error(w, "invalid request", http.StatusBadRequest)
+		return
+	}
+
 	plan := Plan{
-		Summary: "A test plan",
+		Summary: req.Idea,
 		Steps: []Step{
 			{Title: "First step", Description: "Do the first thing"},
 		},
