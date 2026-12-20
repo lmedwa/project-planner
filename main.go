@@ -4,6 +4,8 @@ import (
 	"encoding/json"
 	"log"
 	"net/http"
+	"github.com/joho/godotenv"
+	"os"
 )
 
 type Step struct {
@@ -29,6 +31,15 @@ type PlanRequest struct {
 }
 
 func main() {
+	err := godotenv.Load()
+	if err != nil {
+		log.Fatal("Error loading .env file")
+	}
+	apiKey := os.Getenv("ANTHROPIC_API_KEY")
+	if apiKey == ""{
+		log.Fatal("Error loading api key")
+	}
+
 	fs := http.FileServer(http.Dir("web"))
 	http.Handle("/", fs)
 	http.HandleFunc("/api/plan", planHandler)
